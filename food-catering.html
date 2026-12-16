@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Food, Catering & Cakes | Valued Tasty Ventures, Kubwa Abuja</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,11 +26,11 @@
   <!-- NAVIGATION -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-lg bg-red-600 text-yellow-300 font-heading font-extrabold text-lg flex items-center justify-center shadow-sm">VT</span>
-        <div>
-          <span class="font-heading font-extrabold text-red-700 text-lg tracking-tight block leading-none">Valued Tasty</span>
-          <span class="text-[11px] font-semibold uppercase tracking-widest text-gray-500">Food &amp; Cakes</span>
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="images/logo.png" alt="Valued Tasty Ventures Logo" class="h-11 w-auto object-contain" />
+        <div class="hidden sm:block border-l border-gray-200 pl-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-red-700 block leading-none">Food &amp; Cakes</span>
+          <span class="text-[10px] font-medium text-gray-500">Kubwa, Abuja</span>
         </div>
       </a>
 
@@ -71,7 +73,6 @@
       </div>
       <div class="lg:col-span-5">
         <div class="rounded-2xl overflow-hidden border-4 border-yellow-400 shadow-xl aspect-[16/10]">
-          <!-- REPLACEABLE IMAGE: Catering Spread -->
           <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Delicious Nigerian Meals and Catering" class="w-full h-full object-cover" />
         </div>
       </div>
@@ -81,20 +82,14 @@
   <!-- MENU & INTERACTIVE WHATSAPP ORDER BUILDER -->
   <section class="py-16 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
-      
-      <!-- LEFT: MENU ITEMS -->
       <div class="lg:col-span-8 space-y-10">
         <div>
           <h2 class="font-heading text-2xl font-extrabold text-gray-900">Quick Order Menu &amp; Platters</h2>
-          <p class="text-sm text-gray-600 mt-1">Adjust quantities below to build your WhatsApp order automatically. *(Edit prices directly in the HTML script anytime.)*</p>
+          <p class="text-sm text-gray-600 mt-1">Adjust quantities below to build your WhatsApp order automatically.</p>
         </div>
-
-        <div id="menuContainer" class="grid sm:grid-cols-2 gap-6">
-          <!-- Populated dynamically by JS below for super easy price updates -->
-        </div>
+        <div id="menuContainer" class="grid sm:grid-cols-2 gap-6"></div>
       </div>
 
-      <!-- RIGHT: STICKY ORDER SUMMARY -->
       <div class="lg:col-span-4 bg-white rounded-2xl shadow-lg border-t-4 border-red-600 p-6 sticky top-20">
         <h3 class="font-heading text-lg font-extrabold text-gray-900 flex items-center justify-between">
           <span>Your Food Order</span>
@@ -170,12 +165,14 @@
 
   <!-- FOOTER -->
   <footer class="bg-gray-900 text-gray-400 py-10 text-center text-xs">
+    <div class="bg-white inline-block px-3 py-1.5 rounded-lg mb-3">
+      <img src="images/logo.png" alt="Valued Tasty Ventures" class="h-8 w-auto object-contain" />
+    </div>
     <p class="text-white font-heading font-bold text-sm mb-2">Valued Tasty Ventures • Kubwa, Abuja</p>
     <p>Phone / WhatsApp: <a href="https://wa.me/2347036708564" class="text-yellow-400 underline">0703 670 8564</a> • <a href="index.html" class="hover:text-white">Back to Home</a></p>
   </footer>
 
   <script>
-    // EASY PRICE & MENU EDITOR: Update prices, names, or image paths right here!
     const MENU_ITEMS = [
       {
         id: 'jollof-pack',
