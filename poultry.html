@@ -148,43 +148,20 @@
     <p>Phone / WhatsApp: <a href="https://wa.me/2347036708564" class="text-yellow-400 underline">0703 670 8564</a> • <a href="index.html" class="hover:text-white">Back to Home</a></p>
   </footer>
 
-  <script>
-    const POULTRY_ITEMS = [
-      {
-        id: 'live-broiler',
-        tag: 'Live Bird',
-        name: 'Mature Live Broiler (Heavy Weight)',
-        price: 8500,
-        desc: 'Healthy, active, well-fed broiler bird ready for slaughter or live pickup.',
-        img: 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'dressed-broiler',
-        tag: 'Cleaned & Ready',
-        name: 'Hygienically Dressed Whole Broiler',
-        price: 9000,
-        desc: 'Cleanly processed whole chicken with gizzard included. Ready for your pot or freezer.',
-        img: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'egg-crate-large',
-        tag: 'Farm Fresh',
-        name: '1 Crate of Farm Eggs (30 Large Eggs)',
-        price: 5500,
-        desc: 'Freshly picked table eggs with thick shells and rich yellow yolks.',
-        img: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'old-layer',
-        tag: 'Tough & Flavorful',
-        name: 'Mature Old Layer (Live or Dressed)',
-        price: 7000,
-        desc: 'Ideal for rich Nigerian stews, pepper soup, and traditional dishes.',
-        img: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=600&q=80'
-      }
-    ];
-
+ <script>
+    let POULTRY_ITEMS = [];
     const cart = {};
+
+    async function loadPoultry() {
+      try {
+        const res = await fetch('data/poultry.json?v=' + Date.now());
+        const data = await res.json();
+        POULTRY_ITEMS = data.items || [];
+        renderPoultry();
+      } catch (err) {
+        document.getElementById('poultryContainer').innerHTML = '<p class="text-sm text-red-600">Unable to load poultry list right now.</p>';
+      }
+    }
 
     function renderPoultry() {
       document.getElementById('poultryContainer').innerHTML = POULTRY_ITEMS.map(item => `
@@ -195,7 +172,7 @@
             <h3 class="font-heading font-bold text-gray-900 text-base mt-0.5">${item.name}</h3>
             <p class="text-xs text-gray-500 mt-1.5 flex-1">${item.desc}</p>
             <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
-              <span class="font-heading font-extrabold text-green-800 text-base">₦${item.price.toLocaleString()}</span>
+              <span class="font-heading font-extrabold text-green-800 text-base">₦${Number(item.price).toLocaleString()}</span>
               <div class="flex items-center gap-2">
                 <button onclick="updateQty('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-gray-700">-</button>
                 <span id="qty-${item.id}" class="w-6 text-center text-sm font-bold">0</span>
@@ -217,8 +194,7 @@
     function renderCart() {
       const cartDiv = document.getElementById('poultryCart');
       const entries = Object.entries(cart);
-      let total = 0;
-      let count = 0;
+      let total = 0, count = 0;
 
       if (entries.length === 0) {
         cartDiv.innerHTML = `<p class="py-6 text-center text-gray-400 text-xs">No poultry items added yet.</p>`;
@@ -230,13 +206,12 @@
       cartDiv.innerHTML = entries.map(([id, qty]) => {
         const item = POULTRY_ITEMS.find(i => i.id === id);
         const sub = item.price * qty;
-        total += sub;
-        count += qty;
+        total += sub; count += qty;
         return `
           <div class="py-2.5 flex justify-between items-center gap-2">
             <div>
               <p class="font-semibold text-gray-800 text-xs">${item.name}</p>
-              <p class="text-[11px] text-gray-400">${qty} × ₦${item.price.toLocaleString()}</p>
+              <p class="text-[11px] text-gray-400">${qty} × ₦${Number(item.price).toLocaleString()}</p>
             </div>
             <span class="font-bold text-gray-900 text-xs">₦${sub.toLocaleString()}</span>
           </div>
@@ -249,10 +224,7 @@
 
     function sendPoultryOrder() {
       const entries = Object.entries(cart);
-      if (entries.length === 0) {
-        alert('Please select at least one bird or crate of eggs first.');
-        return;
-      }
+      if (entries.length === 0) { alert('Please select at least one bird or crate of eggs first.'); return; }
       const method = document.getElementById('fulfillmentType').value;
       let lines = ['Hello Valued Tasty Ventures (Poultry)! I want to order:', ''];
       let total = 0;
@@ -270,7 +242,7 @@
       document.getElementById('mobileMenu').classList.toggle('hidden');
     });
 
-    renderPoultry();
+    loadPoultry();
   </script>
 </body>
 </html>
