@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food, Catering & Cakes | Valued Tasty Ventures, Kubwa Abuja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+  <!-- TOP BAR -->
+  <div class="bg-red-800 text-white text-xs sm:text-sm py-2 px-4 text-center">
+    <span>🍰 Kitchen, Bakery &amp; Event Catering • Kubwa, Abuja • </span>
+    <a href="https://wa.me/2347036708564" target="_blank" class="font-semibold text-yellow-300 underline">0703 670 8564</a>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-lg bg-red-600 text-yellow-300 font-heading font-extrabold text-lg flex items-center justify-center shadow-sm">VT</span>
+        <div>
+          <span class="font-heading font-extrabold text-red-700 text-lg tracking-tight block leading-none">Valued Tasty</span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-gray-500">Food &amp; Cakes</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-700">
+        <a href="index.html" class="hover:text-red-600 transition">Home</a>
+        <a href="food-catering.html" class="text-red-600 font-semibold">Food &amp; Cakes</a>
+        <a href="poultry.html" class="hover:text-green-700 transition">Poultry Farm</a>
+        <a href="ice-blocks.html" class="hover:text-sky-600 transition">Ice Blocks</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#cake-inquiry" class="bg-yellow-400 hover:bg-yellow-300 text-red-950 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-sm transition">
+          Book a Cake / Event
+        </a>
+        <button id="menuBtn" aria-label="Open Menu" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="index.html" class="block text-gray-700">Home</a>
+      <a href="food-catering.html" class="block text-red-600 font-semibold">Food, Catering &amp; Cakes</a>
+      <a href="poultry.html" class="block text-gray-700">Poultry &amp; Fresh Eggs</a>
+      <a href="ice-blocks.html" class="block text-gray-700">Commercial Ice Blocks</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="bg-gradient-to-r from-red-700 to-red-600 text-white py-14 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="inline-block bg-yellow-400 text-red-950 text-xs font-extrabold uppercase px-3 py-1 rounded-full">Kitchen • Confectioneries • Events</span>
+        <h1 class="font-heading text-3xl sm:text-5xl font-extrabold leading-tight">
+          Rich Nigerian Meals, Small Chops &amp; Custom Cakes.
+        </h1>
+        <p class="text-red-100 text-base max-w-xl">
+          Prepared fresh daily in Kubwa with top-grade ingredients. Select meals or party platters below to send an instant WhatsApp order, or request a custom cake quote.
+        </p>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl overflow-hidden border-4 border-yellow-400 shadow-xl aspect-[16/10]">
+          <!-- REPLACEABLE IMAGE: Catering Spread -->
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Delicious Nigerian Meals and Catering" class="w-full h-full object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU & INTERACTIVE WHATSAPP ORDER BUILDER -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+      
+      <!-- LEFT: MENU ITEMS -->
+      <div class="lg:col-span-8 space-y-10">
+        <div>
+          <h2 class="font-heading text-2xl font-extrabold text-gray-900">Quick Order Menu &amp; Platters</h2>
+          <p class="text-sm text-gray-600 mt-1">Adjust quantities below to build your WhatsApp order automatically. *(Edit prices directly in the HTML script anytime.)*</p>
+        </div>
+
+        <div id="menuContainer" class="grid sm:grid-cols-2 gap-6">
+          <!-- Populated dynamically by JS below for super easy price updates -->
+        </div>
+      </div>
+
+      <!-- RIGHT: STICKY ORDER SUMMARY -->
+      <div class="lg:col-span-4 bg-white rounded-2xl shadow-lg border-t-4 border-red-600 p-6 sticky top-20">
+        <h3 class="font-heading text-lg font-extrabold text-gray-900 flex items-center justify-between">
+          <span>Your Food Order</span>
+          <span class="text-xs bg-yellow-400 text-red-950 font-bold px-2.5 py-0.5 rounded-full" id="itemCountBadge">0 items</span>
+        </h3>
+
+        <div id="cartItems" class="my-4 divide-y divide-gray-100 text-sm text-gray-600 min-h-[80px]">
+          <p class="py-6 text-center text-gray-400 text-xs">No items selected yet. Tap + on any meal or platter.</p>
+        </div>
+
+        <div class="border-t border-gray-200 pt-4 space-y-3">
+          <div class="flex justify-between font-heading font-extrabold text-base text-gray-900">
+            <span>Estimated Total:</span>
+            <span class="text-red-600" id="cartTotal">₦0</span>
+          </div>
+
+          <input type="text" id="deliveryAddress" placeholder="Your Kubwa / Abuja delivery address..." class="w-full text-sm border border-gray-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-red-600" />
+
+          <button onclick="sendFoodOrder()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-sm py-3.5 rounded-xl shadow transition">
+            Send Order to WhatsApp →
+          </button>
+          <p class="text-[11px] text-gray-400 text-center">Opens WhatsApp directly to 0703 670 8564</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM CAKE & EVENT CATERING INQUIRY FORM -->
+  <section id="cake-inquiry" class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-red-50/70 border border-red-100 rounded-3xl p-8 md:p-12">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="bg-yellow-400 text-red-950 text-xs font-extrabold uppercase px-3 py-1 rounded-full">Bespoke Orders</span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Custom Cake &amp; Event Catering Booking</h2>
+          <p class="text-sm text-gray-600 mt-2">Planning a birthday, wedding, naming ceremony, or office event in Abuja? Fill in the details below to send a direct booking message.</p>
+        </div>
+
+        <form onsubmit="sendCustomInquiry(event)" class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Your Name</label>
+            <input type="text" id="custName" required placeholder="e.g. Mrs. Bisi Adeyemi" class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Service Needed</label>
+            <select id="serviceType" class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm">
+              <option>Custom Celebration / Wedding Cake</option>
+              <option>Full Event Catering (50 – 500+ Guests)</option>
+              <option>Bulk Small Chops &amp; Pastries</option>
+              <option>Cake + Catering + Ice Blocks Combo</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Event / Delivery Date</label>
+            <input type="date" id="eventDate" required class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Estimated Guests or Cake Size</label>
+            <input type="text" id="eventScale" placeholder="e.g. 10-inch 2-tier cake / 150 guests" class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Flavor, Menu Preferences or Notes</label>
+            <textarea id="eventNotes" rows="3" placeholder="Tell us your preferred flavors, dishes, or delivery area in Abuja..." class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm py-4 rounded-xl shadow-md transition">
+              Send Cake / Catering Inquiry on WhatsApp →
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-400 py-10 text-center text-xs">
+    <p class="text-white font-heading font-bold text-sm mb-2">Valued Tasty Ventures • Kubwa, Abuja</p>
+    <p>Phone / WhatsApp: <a href="https://wa.me/2347036708564" class="text-yellow-400 underline">0703 670 8564</a> • <a href="index.html" class="hover:text-white">Back to Home</a></p>
+  </footer>
+
+  <script>
+    // EASY PRICE & MENU EDITOR: Update prices, names, or image paths right here!
+    const MENU_ITEMS = [
+      {
+        id: 'jollof-pack',
+        category: 'Daily Meals',
+        name: 'Smoky Party Jollof + Chicken & Plantain',
+        price: 3500,
+        desc: 'Generous portion of firewood-style jollof rice, spiced grilled chicken & fried plantain.',
+        img: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'soup-bowl',
+        category: 'Soup Bowls',
+        name: '2-Litre Egusi / Efo Riro Bowl (Assorted)',
+        price: 12000,
+        desc: 'Rich home-cooked soup loaded with beef, ponmo, shaki, and stockfish. Ready for family meals.',
+        img: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'small-chops',
+        category: 'Confectioneries',
+        name: 'Party Small Chops Platter (50 Pieces)',
+        price: 15000,
+        desc: 'Crispy samosas, spring rolls, puff-puff, gizzard & peppered chicken bites.',
+        img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'bento-cake',
+        category: 'Cakes & Pastries',
+        name: '8-Inch Whipped Cream / Buttercream Cake',
+        price: 18000,
+        desc: 'Moist vanilla, red velvet, or chocolate sponge with custom birthday inscription.',
+        img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'meat-pie-box',
+        category: 'Confectioneries',
+        name: 'Box of 12 Rich Meat Pies / Sausage Rolls',
+        price: 9600,
+        desc: 'Flaky, buttery crust generously filled with seasoned minced beef and potatoes.',
+        img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'fried-rice-pack',
+        category: 'Daily Meals',
+        name: 'Special Fried Rice + Peppered Turkey',
+        price: 4500,
+        desc: 'Vegetable-rich special fried rice paired with tender peppered turkey wing.',
+        img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    const cart = {};
+
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      container.innerHTML = MENU_ITEMS.map(item => `
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col">
+          <img src="${item.img}" alt="${item.name}" class="h-44 w-full object-cover" />
+          <div class="p-5 flex-1 flex flex-col">
+            <span class="text-[11px] font-bold uppercase text-red-600">${item.category}</span>
+            <h3 class="font-heading font-bold text-gray-900 text-base mt-0.5">${item.name}</h3>
+            <p class="text-xs text-gray-500 mt-1.5 flex-1">${item.desc}</p>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
+              <span class="font-heading font-extrabold text-red-700 text-base">₦${item.price.toLocaleString()}</span>
+              <div class="flex items-center gap-2">
+                <button onclick="updateQty('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-gray-700">-</button>
+                <span id="qty-${item.id}" class="w-6 text-center text-sm font-bold">0</span>
+                <button onclick="updateQty('${item.id}', 1)" class="w-8 h-8 rounded-lg bg-red-600 hover:bg-red-700 font-bold text-white">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = Math.max(0, (cart[id] || 0) + delta);
+      if (cart[id] === 0) delete cart[id];
+      document.getElementById(`qty-${id}`).innerText = cart[id] || 0;
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartDiv = document.getElementById('cartItems');
+      const entries = Object.entries(cart);
+      let total = 0;
+      let count = 0;
+
+      if (entries.length === 0) {
+        cartDiv.innerHTML = `<p class="py-6 text-center text-gray-400 text-xs">No items selected yet. Tap + on any meal or platter.</p>`;
+        document.getElementById('cartTotal').innerText = '₦0';
+        document.getElementById('itemCountBadge').innerText = '0 items';
+        return;
+      }
+
+      cartDiv.innerHTML = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        const sub = item.price * qty;
+        total += sub;
+        count += qty;
+        return `
+          <div class="py-2.5 flex justify-between items-center gap-2">
+            <div>
+              <p class="font-semibold text-gray-800 text-xs">${item.name}</p>
+              <p class="text-[11px] text-gray-400">${qty} × ₦${item.price.toLocaleString()}</p>
+            </div>
+            <span class="font-bold text-gray-900 text-xs">₦${sub.toLocaleString()}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartTotal').innerText = `₦${total.toLocaleString()}`;
+      document.getElementById('itemCountBadge').innerText = `${count} item${count > 1 ? 's' : ''}`;
+    }
+
+    function sendFoodOrder() {
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        alert('Please select at least one meal or platter first.');
+        return;
+      }
+      const address = document.getElementById('deliveryAddress').value.trim() || 'Pickup / Not specified';
+      let lines = ['Hello Valued Tasty Ventures! I would like to place a Food/Cakes order:', ''];
+      let total = 0;
+      entries.forEach(([id, qty]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        const sub = item.price * qty;
+        total += sub;
+        lines.push(`• ${qty}x ${item.name} — ₦${sub.toLocaleString()}`);
+      });
+      lines.push('', `*Estimated Total:* ₦${total.toLocaleString()}`, `*Location/Delivery:* ${address}`);
+      window.open(`https://wa.me/2347036708564?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+    }
+
+    function sendCustomInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value;
+      const service = document.getElementById('serviceType').value;
+      const date = document.getElementById('eventDate').value;
+      const scale = document.getElementById('eventScale').value || 'Not specified';
+      const notes = document.getElementById('eventNotes').value || 'None';
+
+      const msg = [
+        'Hello Valued Tasty Ventures! I have a Custom Cake / Event Catering inquiry:',
+        '',
+        `*Name:* ${name}`,
+        `*Service:* ${service}`,
+        `*Event Date:* ${date}`,
+        `*Size / Guests:* ${scale}`,
+        `*Notes:* ${notes}`
+      ].join('\n');
+
+      window.open(`https://wa.me/2347036708564?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    renderMenu();
+  </script>
+</body>
+</html>
