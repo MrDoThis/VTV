@@ -173,58 +173,19 @@
   </footer>
 
   <script>
-    const MENU_ITEMS = [
-      {
-        id: 'jollof-pack',
-        category: 'Daily Meals',
-        name: 'Smoky Party Jollof + Chicken & Plantain',
-        price: 3500,
-        desc: 'Generous portion of firewood-style jollof rice, spiced grilled chicken & fried plantain.',
-        img: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'soup-bowl',
-        category: 'Soup Bowls',
-        name: '2-Litre Egusi / Efo Riro Bowl (Assorted)',
-        price: 12000,
-        desc: 'Rich home-cooked soup loaded with beef, ponmo, shaki, and stockfish. Ready for family meals.',
-        img: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'small-chops',
-        category: 'Confectioneries',
-        name: 'Party Small Chops Platter (50 Pieces)',
-        price: 15000,
-        desc: 'Crispy samosas, spring rolls, puff-puff, gizzard & peppered chicken bites.',
-        img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'bento-cake',
-        category: 'Cakes & Pastries',
-        name: '8-Inch Whipped Cream / Buttercream Cake',
-        price: 18000,
-        desc: 'Moist vanilla, red velvet, or chocolate sponge with custom birthday inscription.',
-        img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'meat-pie-box',
-        category: 'Confectioneries',
-        name: 'Box of 12 Rich Meat Pies / Sausage Rolls',
-        price: 9600,
-        desc: 'Flaky, buttery crust generously filled with seasoned minced beef and potatoes.',
-        img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'fried-rice-pack',
-        category: 'Daily Meals',
-        name: 'Special Fried Rice + Peppered Turkey',
-        price: 4500,
-        desc: 'Vegetable-rich special fried rice paired with tender peppered turkey wing.',
-        img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80'
-      }
-    ];
-
+    let MENU_ITEMS = [];
     const cart = {};
+
+    async function loadMenu() {
+      try {
+        const res = await fetch('data/food.json?v=' + Date.now());
+        const data = await res.json();
+        MENU_ITEMS = data.items || [];
+        renderMenu();
+      } catch (err) {
+        document.getElementById('menuContainer').innerHTML = '<p class="text-sm text-red-600">Unable to load menu items right now.</p>';
+      }
+    }
 
     function renderMenu() {
       const container = document.getElementById('menuContainer');
@@ -236,7 +197,7 @@
             <h3 class="font-heading font-bold text-gray-900 text-base mt-0.5">${item.name}</h3>
             <p class="text-xs text-gray-500 mt-1.5 flex-1">${item.desc}</p>
             <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
-              <span class="font-heading font-extrabold text-red-700 text-base">₦${item.price.toLocaleString()}</span>
+              <span class="font-heading font-extrabold text-red-700 text-base">₦${Number(item.price).toLocaleString()}</span>
               <div class="flex items-center gap-2">
                 <button onclick="updateQty('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-gray-700">-</button>
                 <span id="qty-${item.id}" class="w-6 text-center text-sm font-bold">0</span>
@@ -258,8 +219,7 @@
     function renderCart() {
       const cartDiv = document.getElementById('cartItems');
       const entries = Object.entries(cart);
-      let total = 0;
-      let count = 0;
+      let total = 0, count = 0;
 
       if (entries.length === 0) {
         cartDiv.innerHTML = `<p class="py-6 text-center text-gray-400 text-xs">No items selected yet. Tap + on any meal or platter.</p>`;
@@ -271,13 +231,12 @@
       cartDiv.innerHTML = entries.map(([id, qty]) => {
         const item = MENU_ITEMS.find(i => i.id === id);
         const sub = item.price * qty;
-        total += sub;
-        count += qty;
+        total += sub; count += qty;
         return `
           <div class="py-2.5 flex justify-between items-center gap-2">
             <div>
               <p class="font-semibold text-gray-800 text-xs">${item.name}</p>
-              <p class="text-[11px] text-gray-400">${qty} × ₦${item.price.toLocaleString()}</p>
+              <p class="text-[11px] text-gray-400">${qty} × ₦${Number(item.price).toLocaleString()}</p>
             </div>
             <span class="font-bold text-gray-900 text-xs">₦${sub.toLocaleString()}</span>
           </div>
@@ -290,10 +249,7 @@
 
     function sendFoodOrder() {
       const entries = Object.entries(cart);
-      if (entries.length === 0) {
-        alert('Please select at least one meal or platter first.');
-        return;
-      }
+      if (entries.length === 0) { alert('Please select at least one meal or platter first.'); return; }
       const address = document.getElementById('deliveryAddress').value.trim() || 'Pickup / Not specified';
       let lines = ['Hello Valued Tasty Ventures! I would like to place a Food/Cakes order:', ''];
       let total = 0;
@@ -309,22 +265,14 @@
 
     function sendCustomInquiry(e) {
       e.preventDefault();
-      const name = document.getElementById('custName').value;
-      const service = document.getElementById('serviceType').value;
-      const date = document.getElementById('eventDate').value;
-      const scale = document.getElementById('eventScale').value || 'Not specified';
-      const notes = document.getElementById('eventNotes').value || 'None';
-
       const msg = [
-        'Hello Valued Tasty Ventures! I have a Custom Cake / Event Catering inquiry:',
-        '',
-        `*Name:* ${name}`,
-        `*Service:* ${service}`,
-        `*Event Date:* ${date}`,
-        `*Size / Guests:* ${scale}`,
-        `*Notes:* ${notes}`
+        'Hello Valued Tasty Ventures! I have a Custom Cake / Event Catering inquiry:', '',
+        `*Name:* ${document.getElementById('custName').value}`,
+        `*Service:* ${document.getElementById('serviceType').value}`,
+        `*Event Date:* ${document.getElementById('eventDate').value}`,
+        `*Size / Guests:* ${document.getElementById('eventScale').value || 'Not specified'}`,
+        `*Notes:* ${document.getElementById('eventNotes').value || 'None'}`
       ].join('\n');
-
       window.open(`https://wa.me/2347036708564?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
@@ -332,7 +280,7 @@
       document.getElementById('mobileMenu').classList.toggle('hidden');
     });
 
-    renderMenu();
+    loadMenu();
   </script>
 </body>
 </html>
