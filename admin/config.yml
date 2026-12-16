@@ -1,0 +1,60 @@
+backend:
+  name: github
+  repo: MrDoThis/VTV
+  branch: main
+  base_url: https://vtv-oauth.YOUR-SUBDOMAIN.workers.dev
+
+media_folder: "images"
+public_folder: "images"
+
+collections:
+  - name: "ventures"
+    label: "Business Divisions & Menus"
+    files:
+      - label: "Food, Catering & Cakes"
+        name: "food"
+        file: "data/food.json"
+        fields:
+          - label: "Menu Items"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}} — ₦{{fields.price}}"
+            fields:
+              - { label: "ID (unique short code, no spaces)", name: "id", widget: "string" }
+              - { label: "Category (e.g. Daily Meals, Cakes & Pastries)", name: "category", widget: "string" }
+              - { label: "Item Name", name: "name", widget: "string" }
+              - { label: "Price (Numbers only, e.g. 3500)", name: "price", widget: "number", value_type: "int" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Photo", name: "img", widget: "image" }
+
+      - label: "Poultry & Fresh Eggs"
+        name: "poultry"
+        file: "data/poultry.json"
+        fields:
+          - label: "Poultry Products"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}} — ₦{{fields.price}}"
+            fields:
+              - { label: "ID (unique short code, no spaces)", name: "id", widget: "string" }
+              - { label: "Tag (e.g. Live Bird, Cleaned & Ready, Farm Fresh)", name: "tag", widget: "string" }
+              - { label: "Product Name", name: "name", widget: "string" }
+              - { label: "Price (Numbers only, e.g. 8500)", name: "price", widget: "number", value_type: "int" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Photo", name: "img", widget: "image" }
+
+      - label: "Commercial Ice Blocks"
+        name: "ice"
+        file: "data/ice.json"
+        fields:
+          - label: "Ice Block Packages"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}} — ₦{{fields.price}}"
+            fields:
+              - { label: "ID (unique short code, no spaces)", name: "id", widget: "string" }
+              - { label: "Tag (e.g. Most Popular, Event Pack)", name: "tag", widget: "string" }
+              - { label: "Package Name", name: "name", widget: "string" }
+              - { label: "Price (Numbers only, e.g. 1000)", name: "price", widget: "number", value_type: "int" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Photo", name: "img", widget: "image" }
