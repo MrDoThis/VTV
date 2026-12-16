@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Commercial Ice Blocks | Valued Tasty Ventures, Kubwa Abuja</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +17,7 @@
 </head>
 <body class="bg-white text-gray-800 antialiased">
 
-  <!-- TOP BAR (BLUE THEME) -->
+  <!-- TOP BAR -->
   <div class="bg-sky-900 text-white text-xs sm:text-sm py-2 px-4 text-center">
     <span>🧊 Solid Commercial &amp; Event Ice Blocks • Kubwa, Abuja • </span>
     <a href="https://wa.me/2347036708564" target="_blank" class="font-semibold text-sky-200 underline">0703 670 8564</a>
@@ -24,11 +26,11 @@
   <!-- NAVIGATION -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-sky-100 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-lg bg-sky-600 text-white font-heading font-extrabold text-lg flex items-center justify-center shadow-sm">VT</span>
-        <div>
-          <span class="font-heading font-extrabold text-sky-700 text-lg tracking-tight block leading-none">Valued Tasty</span>
-          <span class="text-[11px] font-semibold uppercase tracking-widest text-gray-500">Ice Block Plant</span>
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="images/logo.png" alt="Valued Tasty Ventures Logo" class="h-11 w-auto object-contain" />
+        <div class="hidden sm:block border-l border-gray-200 pl-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-sky-700 block leading-none">Ice Block Plant</span>
+          <span class="text-[10px] font-medium text-gray-500">Kubwa, Abuja</span>
         </div>
       </a>
 
@@ -72,8 +74,7 @@
       </div>
       <div class="lg:col-span-5">
         <div class="rounded-2xl overflow-hidden border-4 border-white/80 shadow-xl aspect-[16/10] bg-sky-900">
-          <!-- REPLACEABLE IMAGE: Solid Ice Blocks -->
-          <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80" alt="Crystal Clear Solid Ice Blocks" class="w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1563205764-6e11b2a09a4b?auto=format&fit=crop&w=900&q=80" alt="Crystal Clear Solid Ice Blocks" class="w-full h-full object-cover" />
         </div>
       </div>
     </div>
@@ -82,18 +83,14 @@
   <!-- ICE BLOCK ORDER CALCULATOR -->
   <section class="py-16 bg-sky-50/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
-      
-      <!-- ICE OPTIONS -->
       <div class="lg:col-span-8 space-y-6">
         <div>
           <h2 class="font-heading text-2xl font-extrabold text-gray-900">Ice Block Sizes &amp; Event Packages</h2>
           <p class="text-sm text-gray-600 mt-1">Select the number of blocks needed below to send an instant reservation to our plant in Kubwa.</p>
         </div>
-
         <div id="iceContainer" class="grid sm:grid-cols-2 gap-6"></div>
       </div>
 
-      <!-- STICKY ICE CART -->
       <div class="lg:col-span-4 bg-white rounded-2xl shadow-lg border-t-4 border-sky-600 p-6 sticky top-20">
         <h3 class="font-heading text-lg font-extrabold text-gray-900 flex items-center justify-between">
           <span>Ice Block Reservation</span>
@@ -141,12 +138,14 @@
 
   <!-- FOOTER -->
   <footer class="bg-gray-900 text-gray-400 py-10 text-center text-xs">
+    <div class="bg-white inline-block px-3 py-1.5 rounded-lg mb-3">
+      <img src="images/logo.png" alt="Valued Tasty Ventures" class="h-8 w-auto object-contain" />
+    </div>
     <p class="text-white font-heading font-bold text-sm mb-2">Valued Tasty Ventures — Ice Block Plant • Kubwa, Abuja</p>
     <p>Phone / WhatsApp: <a href="https://wa.me/2347036708564" class="text-sky-300 underline">0703 670 8564</a> • <a href="index.html" class="hover:text-white">Back to Home</a></p>
   </footer>
 
   <script>
-    // EASY ICE BLOCK PRICE LIST: Edit prices or images right here
     const ICE_ITEMS = [
       {
         id: 'standard-commercial',
@@ -154,7 +153,7 @@
         name: 'Standard Commercial Ice Block',
         price: 1000,
         desc: 'Full-size solid rectangular ice block. Slow-melting and ideal for drink drums and freezers.',
-        img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80'
+        img: 'https://images.unsplash.com/photo-1563205764-6e11b2a09a4b?auto=format&fit=crop&w=600&q=80'
       },
       {
         id: 'medium-cooler-block',
@@ -162,7 +161,7 @@
         name: 'Medium Cooler Ice Block',
         price: 600,
         desc: 'Sized to fit standard family coolers and smaller beverage containers easily.',
-        img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80'
+        img: 'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?auto=format&fit=crop&w=600&q=80'
       },
       {
         id: 'event-bundle-10',
@@ -170,7 +169,7 @@
         name: 'Event Starter Bundle (10 Commercial Blocks)',
         price: 9500,
         desc: 'Discounted 10-block pack for small parties, naming ceremonies, and weekend drink vendors.',
-        img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80'
+        img: 'https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?auto=format&fit=crop&w=600&q=80'
       },
       {
         id: 'event-bundle-25',
@@ -178,7 +177,7 @@
         name: 'Mega Event Supply (25 Commercial Blocks)',
         price: 22500,
         desc: 'Best rate for weddings, large receptions, and cold-room operators.',
-        img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80'
+        img: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?auto=format&fit=crop&w=600&q=80'
       }
     ];
 
@@ -187,7 +186,7 @@
     function renderIce() {
       document.getElementById('iceContainer').innerHTML = ICE_ITEMS.map(item => `
         <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 flex flex-col">
-          <img src="${item.img}" alt="${item.name}" class="h-44 w-full object-cover" />
+          <img src="${item.img}" alt="${item.name}" class="h-44 w-full object-cover bg-sky-100" />
           <div class="p-5 flex-1 flex flex-col">
             <span class="text-[11px] font-bold uppercase text-sky-600">${item.tag}</span>
             <h3 class="font-heading font-bold text-gray-900 text-base mt-0.5">${item.name}</h3>
