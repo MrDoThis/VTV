@@ -145,43 +145,20 @@
     <p>Phone / WhatsApp: <a href="https://wa.me/2347036708564" class="text-sky-300 underline">0703 670 8564</a> • <a href="index.html" class="hover:text-white">Back to Home</a></p>
   </footer>
 
-  <script>
-    const ICE_ITEMS = [
-      {
-        id: 'standard-commercial',
-        tag: 'Most Popular',
-        name: 'Standard Commercial Ice Block',
-        price: 1000,
-        desc: 'Full-size solid rectangular ice block. Slow-melting and ideal for drink drums and freezers.',
-        img: 'https://images.unsplash.com/photo-1563205764-6e11b2a09a4b?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'medium-cooler-block',
-        tag: 'Cooler Size',
-        name: 'Medium Cooler Ice Block',
-        price: 600,
-        desc: 'Sized to fit standard family coolers and smaller beverage containers easily.',
-        img: 'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'event-bundle-10',
-        tag: 'Event Pack',
-        name: 'Event Starter Bundle (10 Commercial Blocks)',
-        price: 9500,
-        desc: 'Discounted 10-block pack for small parties, naming ceremonies, and weekend drink vendors.',
-        img: 'https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'event-bundle-25',
-        tag: 'Bulk Discount',
-        name: 'Mega Event Supply (25 Commercial Blocks)',
-        price: 22500,
-        desc: 'Best rate for weddings, large receptions, and cold-room operators.',
-        img: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?auto=format&fit=crop&w=600&q=80'
-      }
-    ];
-
+ <script>
+    let ICE_ITEMS = [];
     const cart = {};
+
+    async function loadIce() {
+      try {
+        const res = await fetch('data/ice.json?v=' + Date.now());
+        const data = await res.json();
+        ICE_ITEMS = data.items || [];
+        renderIce();
+      } catch (err) {
+        document.getElementById('iceContainer').innerHTML = '<p class="text-sm text-red-600">Unable to load ice block packages right now.</p>';
+      }
+    }
 
     function renderIce() {
       document.getElementById('iceContainer').innerHTML = ICE_ITEMS.map(item => `
@@ -192,7 +169,7 @@
             <h3 class="font-heading font-bold text-gray-900 text-base mt-0.5">${item.name}</h3>
             <p class="text-xs text-gray-500 mt-1.5 flex-1">${item.desc}</p>
             <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
-              <span class="font-heading font-extrabold text-sky-700 text-base">₦${item.price.toLocaleString()}</span>
+              <span class="font-heading font-extrabold text-sky-700 text-base">₦${Number(item.price).toLocaleString()}</span>
               <div class="flex items-center gap-2">
                 <button onclick="updateQty('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-gray-700">-</button>
                 <span id="qty-${item.id}" class="w-6 text-center text-sm font-bold">0</span>
@@ -214,8 +191,7 @@
     function renderCart() {
       const cartDiv = document.getElementById('iceCart');
       const entries = Object.entries(cart);
-      let total = 0;
-      let count = 0;
+      let total = 0, count = 0;
 
       if (entries.length === 0) {
         cartDiv.innerHTML = `<p class="py-6 text-center text-gray-400 text-xs">No ice blocks selected yet.</p>`;
@@ -227,13 +203,12 @@
       cartDiv.innerHTML = entries.map(([id, qty]) => {
         const item = ICE_ITEMS.find(i => i.id === id);
         const sub = item.price * qty;
-        total += sub;
-        count += qty;
+        total += sub; count += qty;
         return `
           <div class="py-2.5 flex justify-between items-center gap-2">
             <div>
               <p class="font-semibold text-gray-800 text-xs">${item.name}</p>
-              <p class="text-[11px] text-gray-400">${qty} × ₦${item.price.toLocaleString()}</p>
+              <p class="text-[11px] text-gray-400">${qty} × ₦${Number(item.price).toLocaleString()}</p>
             </div>
             <span class="font-bold text-gray-900 text-xs">₦${sub.toLocaleString()}</span>
           </div>
@@ -246,10 +221,7 @@
 
     function sendIceOrder() {
       const entries = Object.entries(cart);
-      if (entries.length === 0) {
-        alert('Please select at least one ice block option first.');
-        return;
-      }
+      if (entries.length === 0) { alert('Please select at least one ice block option first.'); return; }
       const when = document.getElementById('iceDateTime').value.trim() || 'As soon as possible';
       const loc = document.getElementById('iceLocation').value.trim() || 'Pickup at Plant';
       let lines = ['Hello Valued Tasty Ventures (Ice Blocks)! I want to book:', ''];
@@ -268,7 +240,7 @@
       document.getElementById('mobileMenu').classList.toggle('hidden');
     });
 
-    renderIce();
+    loadIce();
   </script>
 </body>
 </html>
