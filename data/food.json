@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "id": "jollof-pack",
+      "category": "Daily Meals",
+      "name": "Smoky Party Jollof + Chicken & Plantain",
+      "price": 3500,
+      "desc": "Generous portion of firewood-style jollof rice, spiced grilled chicken & fried plantain.",
+      "img": "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "soup-bowl",
+      "category": "Soup Bowls",
+      "name": "2-Litre Egusi / Efo Riro Bowl (Assorted)",
+      "price": 12000,
+      "desc": "Rich home-cooked soup loaded with beef, ponmo, shaki, and stockfish. Ready for family meals.",
+      "img": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "small-chops",
+      "category": "Confectioneries",
+      "name": "Party Small Chops Platter (50 Pieces)",
+      "price": 15000,
+      "desc": "Crispy samosas, spring rolls, puff-puff, gizzard & peppered chicken bites.",
+      "img": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "bento-cake",
+      "category": "Cakes & Pastries",
+      "name": "8-Inch Whipped Cream / Buttercream Cake",
+      "price": 18000,
+      "desc": "Moist vanilla, red velvet, or chocolate sponge with custom birthday inscription.",
+      "img": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "meat-pie-box",
+      "category": "Confectioneries",
+      "name": "Box of 12 Rich Meat Pies / Sausage Rolls",
+      "price": 9600,
+      "desc": "Flaky, buttery crust generously filled with seasoned minced beef and potatoes.",
+      "img": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "fried-rice-pack",
+      "category": "Daily Meals",
+      "name": "Special Fried Rice + Peppered Turkey",
+      "price": 4500,
+      "desc": "Vegetable-rich special fried rice paired with tender peppered turkey wing.",
+      "img": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80"
+    }
+  ]
+}
