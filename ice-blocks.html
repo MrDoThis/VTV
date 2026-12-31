@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -15,17 +16,19 @@
     h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
   </style>
 </head>
+
 <body class="bg-white text-gray-800 antialiased">
 
   <!-- TOP BAR -->
   <div class="bg-sky-900 text-white text-xs sm:text-sm py-2 px-4 text-center">
-    <span>🧊 Solid Commercial &amp; Event Ice Blocks • Kubwa, Abuja • </span>
-    <a href="https://wa.me/2347036708564" target="_blank" class="font-semibold text-sky-200 underline">0703 670 8564</a>
+    <span>Solid Commercial &amp; Event Ice Blocks | Kubwa, Abuja | </span>
+    <a href="https://wa.me/2347036708564" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-200 underline">0703 670 8564</a>
   </div>
 
   <!-- NAVIGATION -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-sky-100 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
       <a href="index.html" class="flex items-center gap-3">
         <img src="images/logo.png" alt="Valued Tasty Ventures Logo" class="h-11 w-auto object-contain" />
         <div class="hidden sm:block border-l border-gray-200 pl-3">
@@ -42,12 +45,15 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <a href="https://wa.me/2347036708564?text=Hello%20Valued%20Tasty%20Ice%20Blocks%2C%20I%20would%20like%20to%20book%20ice%20blocks." target="_blank"
+        <a href="https://wa.me/2347036708564?text=Hello%20Valued%20Tasty%20Ice%20Blocks%2C%20I%20would%20like%20to%20book%20ice%20blocks." target="_blank" rel="noopener noreferrer"
            class="bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-sm transition">
           Book Ice Blocks
         </a>
-        <button id="menuBtn" aria-label="Open Menu" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+
+        <button id="menuBtn" aria-label="Open Menu" aria-expanded="false" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
         </button>
       </div>
     </div>
@@ -60,34 +66,45 @@
     </div>
   </header>
 
-  <!-- BLUE & WHITE HERO -->
+  <!-- HERO -->
   <section class="bg-gradient-to-br from-sky-700 via-sky-600 to-sky-800 text-white py-14 md:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
+
       <div class="lg:col-span-7 space-y-4">
-        <span class="inline-block bg-white text-sky-800 text-xs font-extrabold uppercase px-3 py-1 rounded-full">Treated Water • Deep-Frozen • Slow-Melting</span>
+        <span class="inline-block bg-white text-sky-800 text-xs font-extrabold uppercase px-3 py-1 rounded-full">
+          Treated Water | Deep-Frozen | Slow-Melting
+        </span>
+
         <h1 class="font-heading text-3xl sm:text-5xl font-extrabold leading-tight">
           Solid Commercial Ice Blocks for Events, Vendors &amp; Cold Storage.
         </h1>
+
         <p class="text-sky-100 text-base max-w-xl leading-relaxed">
-          Produced with clean, treated water and frozen solid to last longer in coolers and freezers. Reliable supply in Kubwa for drink sellers, party planners, fish/meat vendors, and households.
+          Produced with clean, treated water and frozen solid to last longer in coolers and freezers. Reliable supply in Kubwa for drink sellers, party planners, fish and meat vendors, and households.
         </p>
       </div>
+
       <div class="lg:col-span-5">
         <div class="rounded-2xl overflow-hidden border-4 border-white/80 shadow-xl aspect-[16/10] bg-sky-900">
           <img src="https://images.unsplash.com/photo-1563205764-6e11b2a09a4b?auto=format&fit=crop&w=900&q=80" alt="Crystal Clear Solid Ice Blocks" class="w-full h-full object-cover" />
         </div>
       </div>
+
     </div>
   </section>
 
   <!-- ICE BLOCK ORDER CALCULATOR -->
   <section class="py-16 bg-sky-50/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+
       <div class="lg:col-span-8 space-y-6">
         <div>
           <h2 class="font-heading text-2xl font-extrabold text-gray-900">Ice Block Sizes &amp; Event Packages</h2>
-          <p class="text-sm text-gray-600 mt-1">Select the number of blocks needed below to send an instant reservation to our plant in Kubwa.</p>
+          <p class="text-sm text-gray-600 mt-1">
+            Select the number of blocks needed below to send an instant reservation to our plant in Kubwa.
+          </p>
         </div>
+
         <div id="iceContainer" class="grid sm:grid-cols-2 gap-6"></div>
       </div>
 
@@ -108,31 +125,43 @@
           </div>
 
           <input type="text" id="iceDateTime" placeholder="Needed date & time (e.g. Saturday 9 AM)" class="w-full text-sm border border-gray-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-sky-600" />
+
           <input type="text" id="iceLocation" placeholder="Pickup at Plant or Kubwa delivery address" class="w-full text-sm border border-gray-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-sky-600" />
 
           <button onclick="sendIceOrder()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm py-3.5 rounded-xl shadow transition">
-            Book Ice Blocks on WhatsApp →
+            Book Ice Blocks on WhatsApp
           </button>
         </div>
       </div>
+
     </div>
   </section>
 
   <!-- WHO WE SERVE -->
   <section class="py-14 bg-white border-t border-sky-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
+
       <div class="p-6 rounded-2xl bg-sky-50 border border-sky-100">
         <h3 class="font-heading font-bold text-sky-950">Event &amp; Drink Vendors</h3>
-        <p class="text-sm text-gray-600 mt-2">Keep drum coolers icy cold from morning till night at weddings, concerts, and outdoor parties.</p>
+        <p class="text-sm text-gray-600 mt-2">
+          Keep drum coolers icy cold from morning till night at weddings, concerts, and outdoor parties.
+        </p>
       </div>
+
       <div class="p-6 rounded-2xl bg-sky-50 border border-sky-100">
         <h3 class="font-heading font-bold text-sky-950">Cold Rooms &amp; Fish/Meat Sellers</h3>
-        <p class="text-sm text-gray-600 mt-2">Protect frozen stock during power outages with high-density commercial blocks.</p>
+        <p class="text-sm text-gray-600 mt-2">
+          Protect frozen stock during power outages with high-density commercial blocks.
+        </p>
       </div>
+
       <div class="p-6 rounded-2xl bg-sky-50 border border-sky-100">
         <h3 class="font-heading font-bold text-sky-950">Household Backup</h3>
-        <p class="text-sm text-gray-600 mt-2">Single blocks available for walk-in pickup whenever you need extra cooling for your home freezer.</p>
+        <p class="text-sm text-gray-600 mt-2">
+          Single blocks available for walk-in pickup whenever you need extra cooling for your home freezer.
+        </p>
       </div>
+
     </div>
   </section>
 
@@ -141,22 +170,37 @@
     <div class="bg-white inline-block px-3 py-1.5 rounded-lg mb-3">
       <img src="images/logo.png" alt="Valued Tasty Ventures" class="h-8 w-auto object-contain" />
     </div>
-    <p class="text-white font-heading font-bold text-sm mb-2">Valued Tasty Ventures — Ice Block Plant • Kubwa, Abuja</p>
-    <p>Phone / WhatsApp: <a href="https://wa.me/2347036708564" class="text-sky-300 underline">0703 670 8564</a> • <a href="index.html" class="hover:text-white">Back to Home</a></p>
+
+    <p class="text-white font-heading font-bold text-sm mb-2">
+      Valued Tasty Ventures — Ice Block Plant | Kubwa, Abuja
+    </p>
+
+    <p>
+      Phone / WhatsApp:
+      <a href="https://wa.me/2347036708564" class="text-sky-300 underline">0703 670 8564</a>
+      | <a href="index.html" class="hover:text-white">Back to Home</a>
+    </p>
   </footer>
 
- <script>
+  <script>
     let ICE_ITEMS = [];
     const cart = {};
 
     async function loadIce() {
       try {
         const res = await fetch('data/ice.json?v=' + Date.now());
+
+        if (!res.ok) {
+          throw new Error('Unable to retrieve ice block packages.');
+        }
+
         const data = await res.json();
         ICE_ITEMS = data.items || [];
         renderIce();
+
       } catch (err) {
-        document.getElementById('iceContainer').innerHTML = '<p class="text-sm text-red-600">Unable to load ice block packages right now.</p>';
+        document.getElementById('iceContainer').innerHTML =
+          '<p class="text-sm text-red-600">Unable to load ice block packages right now.</p>';
       }
     }
 
@@ -164,16 +208,25 @@
       document.getElementById('iceContainer').innerHTML = ICE_ITEMS.map(item => `
         <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 flex flex-col">
           <img src="${item.img}" alt="${item.name}" class="h-44 w-full object-cover bg-sky-100" />
+
           <div class="p-5 flex-1 flex flex-col">
             <span class="text-[11px] font-bold uppercase text-sky-600">${item.tag}</span>
+
             <h3 class="font-heading font-bold text-gray-900 text-base mt-0.5">${item.name}</h3>
+
             <p class="text-xs text-gray-500 mt-1.5 flex-1">${item.desc}</p>
+
             <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
-              <span class="font-heading font-extrabold text-sky-700 text-base">₦${Number(item.price).toLocaleString()}</span>
+              <span class="font-heading font-extrabold text-sky-700 text-base">
+                ₦${Number(item.price).toLocaleString()}
+              </span>
+
               <div class="flex items-center gap-2">
-                <button onclick="updateQty('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-gray-700">-</button>
+                <button onclick="updateQty('${item.id}', -1)" aria-label="Reduce quantity" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-gray-700">-</button>
+
                 <span id="qty-${item.id}" class="w-6 text-center text-sm font-bold">0</span>
-                <button onclick="updateQty('${item.id}', 1)" class="w-8 h-8 rounded-lg bg-sky-600 hover:bg-sky-700 font-bold text-white">+</button>
+
+                <button onclick="updateQty('${item.id}', 1)" aria-label="Increase quantity" class="w-8 h-8 rounded-lg bg-sky-600 hover:bg-sky-700 font-bold text-white">+</button>
               </div>
             </div>
           </div>
@@ -183,7 +236,11 @@
 
     function updateQty(id, delta) {
       cart[id] = Math.max(0, (cart[id] || 0) + delta);
-      if (cart[id] === 0) delete cart[id];
+
+      if (cart[id] === 0) {
+        delete cart[id];
+      }
+
       document.getElementById(`qty-${id}`).innerText = cart[id] || 0;
       renderCart();
     }
@@ -191,25 +248,36 @@
     function renderCart() {
       const cartDiv = document.getElementById('iceCart');
       const entries = Object.entries(cart);
-      let total = 0, count = 0;
+
+      let total = 0;
+      let count = 0;
 
       if (entries.length === 0) {
         cartDiv.innerHTML = `<p class="py-6 text-center text-gray-400 text-xs">No ice blocks selected yet.</p>`;
+
         document.getElementById('iceTotal').innerText = '₦0';
         document.getElementById('iceBadge').innerText = '0 blocks';
+
         return;
       }
 
       cartDiv.innerHTML = entries.map(([id, qty]) => {
         const item = ICE_ITEMS.find(i => i.id === id);
+
+        if (!item) return '';
+
         const sub = item.price * qty;
-        total += sub; count += qty;
+
+        total += sub;
+        count += qty;
+
         return `
           <div class="py-2.5 flex justify-between items-center gap-2">
             <div>
               <p class="font-semibold text-gray-800 text-xs">${item.name}</p>
               <p class="text-[11px] text-gray-400">${qty} × ₦${Number(item.price).toLocaleString()}</p>
             </div>
+
             <span class="font-bold text-gray-900 text-xs">₦${sub.toLocaleString()}</span>
           </div>
         `;
@@ -221,26 +289,65 @@
 
     function sendIceOrder() {
       const entries = Object.entries(cart);
-      if (entries.length === 0) { alert('Please select at least one ice block option first.'); return; }
+
+      if (entries.length === 0) {
+        alert('Please select at least one ice block option first.');
+        return;
+      }
+
       const when = document.getElementById('iceDateTime').value.trim() || 'As soon as possible';
       const loc = document.getElementById('iceLocation').value.trim() || 'Pickup at Plant';
-      let lines = ['Hello Valued Tasty Ventures (Ice Blocks)! I want to book:', ''];
+
+      let lines = [
+        'Hello Valued Tasty Ventures (Ice Blocks)! I want to book:',
+        ''
+      ];
+
       let total = 0;
+
       entries.forEach(([id, qty]) => {
         const item = ICE_ITEMS.find(i => i.id === id);
+
+        if (!item) return;
+
         const sub = item.price * qty;
         total += sub;
-        lines.push(`• ${qty}x ${item.name} — ₦${sub.toLocaleString()}`);
+
+        lines.push(`${qty}x ${item.name} — ₦${sub.toLocaleString()}`);
       });
-      lines.push('', `*Estimated Total:* ₦${total.toLocaleString()}`, `*Date/Time:* ${when}`, `*Pickup/Delivery:* ${loc}`);
-      window.open(`https://wa.me/2347036708564?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+
+      lines.push(
+        '',
+        `Estimated Total: ₦${total.toLocaleString()}`,
+        `Date/Time: ${when}`,
+        `Pickup/Delivery: ${loc}`
+      );
+
+      window.open(
+        `https://wa.me/2347036708564?text=${encodeURIComponent(lines.join('\n'))}`,
+        '_blank'
+      );
     }
 
-    document.getElementById('menuBtn').addEventListener('click', () => {
-      document.getElementById('mobileMenu').classList.toggle('hidden');
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      menuBtn.setAttribute('aria-label', isHidden ? 'Open Menu' : 'Close Menu');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open Menu');
+      });
     });
 
     loadIce();
   </script>
+
 </body>
 </html>
