@@ -5,6 +5,8 @@
       "tag": "Most Popular",
       "name": "Standard Commercial Ice Block",
       "price": 1000,
+      "currency": "NGN",
+      "unit": "block",
       "desc": "Full-size solid rectangular ice block. Slow-melting and ideal for drink drums and freezers.",
       "img": "https://crystalice.co.zw/wp-content/uploads/2024/08/Artboard-2-2.webp"
     },
@@ -13,6 +15,8 @@
       "tag": "Cooler Size",
       "name": "Medium Cooler Ice Block",
       "price": 600,
+      "currency": "NGN",
+      "unit": "block",
       "desc": "Sized to fit standard family coolers and smaller beverage containers easily.",
       "img": "https://crystalice.co.zw/wp-content/uploads/2024/08/itl.cat_ice-cube-wallpaper_3061814-2-1536x622.webp"
     },
@@ -21,16 +25,20 @@
       "tag": "Event Pack",
       "name": "Event Starter Bundle (10 Commercial Blocks)",
       "price": 9500,
+      "currency": "NGN",
+      "unit": "pack",
       "desc": "Discounted 10-block pack for small parties, naming ceremonies, and weekend drink vendors.",
-      "img": "https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?auto=format&fit=crop&w=600&q=80"
+      "img": "https://remotv.com.ng/wp-content/uploads/2024/05/IMG-20240527-WA0004.jpg"
     },
     {
       "id": "event-bundle-25",
-      "tag": "Bulk Discount",
+      "tag": "Best Value",
       "name": "Mega Event Supply (25 Commercial Blocks)",
       "price": 22500,
+      "currency": "NGN",
+      "unit": "pack",
       "desc": "Best rate for weddings, large receptions, and cold-room operators.",
-      "img": "https://images.unsplash.com/photo-1546171753-97d7676e4602?auto=format&fit=crop&w=600&q=80"
+      "img": "https://nigeriansearchguide.com/wp-content/uploads/2021/07/How-To-Start-Ice-Block-Business-In-Nigeria.jpeg"
     }
   ]
 }
