@@ -2,7 +2,6 @@ backend:
   name: github
   repo: MrDoThis/VTV
   branch: main
-  base_url: https://vtv-oauth.YOUR-SUBDOMAIN.workers.dev
 
 media_folder: "images"
 public_folder: "images"
@@ -20,12 +19,12 @@ collections:
             widget: "list"
             summary: "{{fields.name}} — ₦{{fields.price}}"
             fields:
-              - { label: "ID (unique short code, no spaces)", name: "id", widget: "string" }
+              - { label: "ID (unique short code, e.g. jollof-pack)", name: "id", widget: "string", pattern: ["^[a-z0-9-]+$", "Use small letters, numbers and hyphens only"], hint: "Every item needs its own ID. Do not reuse one." }
               - { label: "Category (e.g. Daily Meals, Cakes & Pastries)", name: "category", widget: "string" }
               - { label: "Item Name", name: "name", widget: "string" }
-              - { label: "Price (Numbers only, e.g. 3500)", name: "price", widget: "number", value_type: "int" }
+              - { label: "Price (Numbers only, e.g. 3500)", name: "price", widget: "number", value_type: "int", min: 0 }
               - { label: "Description", name: "desc", widget: "text" }
-              - { label: "Photo", name: "img", widget: "image" }
+              - { label: "Photo", name: "img", widget: "image", required: false }
 
       - label: "Poultry & Fresh Eggs"
         name: "poultry"
@@ -36,12 +35,12 @@ collections:
             widget: "list"
             summary: "{{fields.name}} — ₦{{fields.price}}"
             fields:
-              - { label: "ID (unique short code, no spaces)", name: "id", widget: "string" }
+              - { label: "ID (unique short code, e.g. jollof-pack)", name: "id", widget: "string", pattern: ["^[a-z0-9-]+$", "Use small letters, numbers and hyphens only"], hint: "Every item needs its own ID. Do not reuse one." }
               - { label: "Tag (e.g. Live Bird, Cleaned & Ready, Farm Fresh)", name: "tag", widget: "string" }
               - { label: "Product Name", name: "name", widget: "string" }
-              - { label: "Price (Numbers only, e.g. 8500)", name: "price", widget: "number", value_type: "int" }
+              - { label: "Price (Numbers only, e.g. 8500)", name: "price", widget: "number", value_type: "int", min: 0 }
               - { label: "Description", name: "desc", widget: "text" }
-              - { label: "Photo", name: "img", widget: "image" }
+              - { label: "Photo", name: "img", widget: "image", required: false }
 
       - label: "Commercial Ice Blocks"
         name: "ice"
@@ -52,9 +51,9 @@ collections:
             widget: "list"
             summary: "{{fields.name}} — ₦{{fields.price}}"
             fields:
-              - { label: "ID (unique short code, no spaces)", name: "id", widget: "string" }
+              - { label: "ID (unique short code, e.g. jollof-pack)", name: "id", widget: "string", pattern: ["^[a-z0-9-]+$", "Use small letters, numbers and hyphens only"], hint: "Every item needs its own ID. Do not reuse one." }
               - { label: "Tag (e.g. Most Popular, Event Pack)", name: "tag", widget: "string" }
               - { label: "Package Name", name: "name", widget: "string" }
-              - { label: "Price (Numbers only, e.g. 1000)", name: "price", widget: "number", value_type: "int" }
+              - { label: "Price (Numbers only, e.g. 1000)", name: "price", widget: "number", value_type: "int", min: 0 }
               - { label: "Description", name: "desc", widget: "text" }
-              - { label: "Photo", name: "img", widget: "image" }
+              - { label: "Photo", name: "img", widget: "image", required: false }

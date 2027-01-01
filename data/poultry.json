@@ -6,7 +6,7 @@
       "name": "Mature Live Broiler (Heavy Weight)",
       "price": 8500,
       "desc": "Healthy, active, well-fed broiler bird ready for slaughter or live pickup.",
-      "img": "https://kudyunusbislar.com.ng/wp-content/uploads/2020/12/Broiler-Chicken-Live-3.5kg.jpg"
+      "img": ""
     },
     {
       "id": "dressed-broiler",
@@ -14,7 +14,7 @@
       "name": "Hygienically Dressed Whole Broiler",
       "price": 9000,
       "desc": "Cleanly processed whole chicken with gizzard included. Ready for your pot or freezer.",
-      "img": "https://raw.githubusercontent.com/MrDoThis/VTV/main/images/Raw-Whole-Chicken-on-White-Background-470x450.webp"
+      "img": "images/raw chicken.jfif"
     },
     {
       "id": "egg-crate-large",
@@ -22,7 +22,7 @@
       "name": "1 Crate of Farm Eggs (30 Large Eggs)",
       "price": 5500,
       "desc": "Freshly picked table eggs with thick shells and rich yellow yolks.",
-      "img": "https://i0.wp.com/versatilepackaging.ie/wp-content/uploads/2022/08/crate-eggs.jpg?fit=466%2C402&ssl=1"
+      "img": ""
     },
     {
       "id": "old-layer",
@@ -30,7 +30,7 @@
       "name": "Mature Old Layer (Live or Dressed)",
       "price": 7000,
       "desc": "Ideal for rich Nigerian stews, pepper soup, and traditional dishes.",
-      "img": "https://martking.ng/wp-content/uploads/2022/10/MartKing-Old-Layer-Chicken.jpg"
+      "img": "images/chicken.avif"
     }
   ]
 }
